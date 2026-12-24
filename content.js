@@ -12,7 +12,7 @@ window.NEUROCEN_CONTENT = {
   brand: "Neurocen",
 
   // Replace with the birthday person's name or nickname
-  recipientName: "My Dearest",
+  recipientName: "My most beautiful soul",
 
   // --- 1. WELCOME SCREEN -----------------------------------------------------
   welcome: {
