@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#3B0A14" />
+  <title>Neurocen</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="route-welcome">
+  <!-- Ambient starry sky & twinkling hearts -->
+  <div class="ambient-sky" id="ambientSky" aria-hidden="true"></div>
+
+  <!-- Reveal blackout curtain + soft burst flash glow + physics fireworks canvas -->
+  <div class="blackout-curtain" id="blackoutCurtain" aria-hidden="true"></div>
+  <div class="fireworks-glow" id="fireworksGlow" aria-hidden="true"></div>
+  <canvas class="fireworks-canvas" id="fireworksCanvas" aria-hidden="true"></canvas>
+
+  <!-- Persistent Header (Neurocen logo + sound toggle) -->
+  <header class="site-header">
+    <a href="#welcome" class="brand-logo" id="brandLogo" aria-label="Neurocen home">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="logoGold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFE8A3" />
+            <stop offset="100%" stop-color="#D9A441" />
+          </linearGradient>
+          <linearGradient id="logoPink" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FFC2D4" />
+            <stop offset="100%" stop-color="#E87595" />
+          </linearGradient>
+        </defs>
+        <circle cx="32" cy="32" r="29" fill="#5C0F22" stroke="url(#logoGold)" stroke-width="2.6" />
+        <path
+          d="M32 49s-13-8.1-16.8-15.8C12.2 27 15.6 19.6 22.8 19.6c4.1 0 7.1 2.2 9.2 5.1 2.1-2.9 5.1-5.1 9.2-5.1 7.2 0 10.6 7.4 7.6 13.6C45 40.9 32 49 32 49z"
+          fill="url(#logoPink)"
+        />
+        <path d="M32 10l1.6 3.5L37 15l-3.4 1.5L32 20l-1.6-3.5L27 15l3.4-1.5z" fill="#FFE8A3" />
+      </svg>
+      <span class="brand-name" id="brandName">Neurocen</span>
+    </a>
+
+    <button
+      type="button"
+      class="sound-btn"
+      id="soundToggleBtn"
+      aria-label="Toggle sound"
+      aria-pressed="false"
+    >
+      <svg id="soundIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+      </svg>
+      <svg id="soundIconOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <line x1="23" y1="9" x2="17" y2="15" />
+        <line x1="17" y1="9" x2="23" y2="15" />
+      </svg>
+      <span class="sound-label" id="soundLabel">Sound</span>
+    </button>
+  </header>
+
+  <main class="app-stage" id="appStage">
+    <!-- ==================== 1. WELCOME VIEW ==================== -->
+    <section class="view view-welcome is-active" id="view-welcome" aria-labelledby="welcomeHeading">
+      <div class="welcome-deco-layer" id="welcomeDeco" aria-hidden="true"></div>
+
+      <div class="welcome-card">
+        <span class="pill-badge" id="welcomeBadge">A Little Celebration</span>
+        <h1 class="welcome-title" id="welcomeHeading">Happy Birthday</h1>
+        <p class="welcome-recipient" id="welcomeRecipient">My Dearest</p>
+
+        <!-- Custom SVG Birthday Cake with Flickering Candles -->
+        <div class="welcome-cake-wrap" aria-hidden="true">
+          <svg class="welcome-cake-svg" viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="plateGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#CFA03B" />
+                <stop offset="50%" stop-color="#FFE8A3" />
+                <stop offset="100%" stop-color="#CFA03B" />
+              </linearGradient>
+              <linearGradient id="tierBot" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#F7B2C4" />
+                <stop offset="100%" stop-color="#D46589" />
+              </linearGradient>
+              <linearGradient id="tierTop" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFE5EE" />
+                <stop offset="100%" stop-color="#F49AB4" />
+              </linearGradient>
+              <linearGradient id="icingGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFFDF9" />
+                <stop offset="100%" stop-color="#F6DFCE" />
+              </linearGradient>
+              <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFE8A3" stop-opacity="0.9" />
+                <stop offset="55%" stop-color="#FFAE52" stop-opacity="0.32" />
+                <stop offset="100%" stop-color="#FFAE52" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="flameCore" x1="0%" y1="100%" x2="0%" y2="0%">
+                <stop offset="0%" stop-color="#FF7A38" />
+                <stop offset="55%" stop-color="#FFD966" />
+                <stop offset="100%" stop-color="#FFFBE8" />
+              </linearGradient>
+            </defs>
+
+            <!-- Soft ground glow under plate -->
+            <ellipse cx="130" cy="196" rx="96" ry="13" fill="#1C0309" opacity="0.48" />
+            <!-- Gold Cake Plate -->
+            <ellipse cx="130" cy="189" rx="98" ry="14" fill="url(#plateGrad)" />
+            <ellipse cx="130" cy="185" rx="92" ry="10" fill="#FFF2D6" opacity="0.65" />
+
+            <!-- Bottom Tier -->
+            <rect x="46" y="128" width="168" height="58" rx="18" fill="url(#tierBot)" />
+            <path d="M46 142 Q64 160 80 143 Q98 162 114 142 Q130 163 146 142 Q164 162 182 143 Q198 158 214 141 L214 128 Q214 118 198 118 L62 118 Q46 118 46 128 Z" fill="url(#icingGrad)" />
+            <!-- Decorative gold pearls -->
+            <g fill="#FFE8A3">
+              <circle cx="66" cy="176" r="4" /><circle cx="84" cy="179" r="4" />
+              <circle cx="102" cy="181" r="4" /><circle cx="120" cy="182" r="4" />
+              <circle cx="140" cy="182" r="4" /><circle cx="158" cy="181" r="4" />
+              <circle cx="176" cy="179" r="4" /><circle cx="194" cy="176" r="4" />
+            </g>
+
+            <!-- Cute ribbon band on bottom tier -->
+            <rect x="46" y="159" width="168" height="7" fill="#FFE8A3" opacity="0.55" />
+
+            <!-- Top Tier -->
+            <rect x="74" y="84" width="112" height="44" rx="15" fill="url(#tierTop)" />
+            <path d="M74 96 Q88 112 102 96 Q116 114 130 96 Q144 114 158 96 Q172 111 186 95 L186 84 Q186 76 172 76 L88 76 Q74 76 74 84 Z" fill="url(#icingGrad)" />
+
+            <!-- Little frosting dots & berries -->
+            <circle cx="92" cy="79" r="5" fill="#E84A70" />
+            <circle cx="168" cy="79" r="5" fill="#E84A70" />
+            <circle cx="90" cy="77" r="1.5" fill="#FFD1DC" />
+            <circle cx="166" cy="77" r="1.5" fill="#FFD1DC" />
+            <!-- Cute shy blush face on cake! -->
+            <circle cx="114" cy="112" r="3" fill="#63152A" />
+            <circle cx="146" cy="112" r="3" fill="#63152A" />
+            <circle cx="113" cy="111" r="1" fill="#FFF" />
+            <circle cx="145" cy="111" r="1" fill="#FFF" />
+            <ellipse cx="105" cy="116" rx="4.5" ry="2.6" fill="#FF85A5" opacity="0.7" />
+            <ellipse cx="155" cy="116" rx="4.5" ry="2.6" fill="#FF85A5" opacity="0.7" />
+            <path d="M124 115 Q130 121 136 115" fill="none" stroke="#63152A" stroke-width="2.2" stroke-linecap="round" />
+
+            <!-- Candles -->
+            <!-- Left Candle -->
+            <g>
+              <circle class="candle-glow" cx="104" cy="34" r="18" fill="url(#flameGlow)" />
+              <rect x="99" y="47" width="10" height="31" rx="4" fill="#FFF5EA" />
+              <path d="M99 55 L109 51 M99 64 L109 60 M99 73 L109 69" stroke="#F49AB4" stroke-width="3" />
+              <line x1="104" y1="47" x2="104" y2="41" stroke="#4A1A26" stroke-width="1.8" />
+              <path class="candle-flame delay-1" d="M104 42 C97 38 99 28 104 22 C109 28 111 38 104 42 Z" fill="url(#flameCore)" />
+            </g>
+            <!-- Center Candle (taller) -->
+            <g>
+              <circle class="candle-glow" cx="130" cy="24" r="22" fill="url(#flameGlow)" />
+              <rect x="124.5" y="39" width="11" height="39" rx="4.5" fill="#FFE8A3" />
+              <path d="M124.5 48 L135.5 44 M124.5 58 L135.5 54 M124.5 68 L135.5 64" stroke="#E87595" stroke-width="3" />
+              <line x1="130" y1="39" x2="130" y2="33" stroke="#4A1A26" stroke-width="1.8" />
+              <path class="candle-flame" d="M130 34 C122 29 124 18 130 11 C136 18 138 29 130 34 Z" fill="url(#flameCore)" />
+            </g>
+            <!-- Right Candle -->
+            <g>
+              <circle class="candle-glow" cx="156" cy="34" r="18" fill="url(#flameGlow)" />
+              <rect x="151" y="47" width="10" height="31" rx="4" fill="#FFF5EA" />
+              <path d="M151 55 L161 51 M151 64 L161 60 M151 73 L161 69" stroke="#F49AB4" stroke-width="3" />
+              <line x1="156" y1="47" x2="156" y2="41" stroke="#4A1A26" stroke-width="1.8" />
+              <path class="candle-flame delay-2" d="M156 42 C149 38 151 28 156 22 C161 28 163 38 156 42 Z" fill="url(#flameCore)" />
+            </g>
+
+            <!-- Sparkles around cake -->
+            <path class="cake-sparkle" d="M40 94 l3 7 7 3 -7 3 -3 7 -3-7 -7-3 7-3z" fill="#FFE8A3" />
+            <path class="cake-sparkle d1" d="M222 86 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5-6 -6-2.5 6-2.5z" fill="#FFC2D4" />
+            <path class="cake-sparkle d2" d="M62 46 l2 4.5 4.5 2 -4.5 2 -2 4.5 -2-4.5 -4.5-2 4.5-2z" fill="#FFE8A3" />
+          </svg>
+        </div>
+
+        <p class="welcome-sub" id="welcomeSub">
+          May your day sparkle with warm wishes, soft laughter, and a sky full of magic.
+        </p>
+
+        <button type="button" class="primary-btn is-pulsing" id="enterBtn">
+          <span id="enterBtnText">Enter</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m13 6 6 6-6 6" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. PASSCODE VIEW ==================== -->
+    <section class="view view-passcode" id="view-passcode" aria-labelledby="passcodeHeading">
+      <div class="passcode-card" id="passcodeCard">
+        <!-- Cute Mascot (Happy / Sad SVG states) -->
+        <div class="passcode-mascot" aria-hidden="true">
+          <svg class="mascot-svg" viewBox="0 0 110 92">
+            <!-- Ears -->
+            <circle cx="28" cy="24" r="14" fill="#F4A0B5" stroke="#FFE8A3" stroke-width="2" />
+            <circle cx="28" cy="24" r="7" fill="#FFD6E5" />
+            <circle cx="82" cy="24" r="14" fill="#F4A0B5" stroke="#FFE8A3" stroke-width="2" />
+            <circle cx="82" cy="24" r="7" fill="#FFD6E5" />
+            <!-- Head -->
+            <ellipse cx="55" cy="52" rx="37" ry="32" fill="#FFF0F4" stroke="#F4A0B5" stroke-width="2.4" />
+            <!-- Blushes -->
+            <ellipse cx="32" cy="58" rx="7" ry="4" fill="#FF9EBB" opacity="0.65" />
+            <ellipse cx="78" cy="58" rx="7" ry="4" fill="#FF9EBB" opacity="0.65" />
+
+            <!-- Happy Face -->
+            <g class="mascot-happy">
+              <circle cx="42" cy="48" r="4.5" fill="#4A1222" />
+              <circle cx="40.5" cy="46.5" r="1.6" fill="#FFFFFF" />
+              <circle cx="68" cy="48" r="4.5" fill="#4A1222" />
+              <circle cx="66.5" cy="46.5" r="1.6" fill="#FFFFFF" />
+              <path d="M47 60 Q55 68 63 60" fill="none" stroke="#4A1222" stroke-width="2.8" stroke-linecap="round" />
+              <!-- Mini golden crown/bow -->
+              <path d="M55 15 l4 6 -4 3 -4-3z" fill="#FFD972" />
+            </g>
+
+            <!-- Sad Face (shown on wrong passcode) -->
+            <g class="mascot-sad">
+              <!-- Droopy brows -->
+              <path d="M34 40 Q42 36 47 41" fill="none" stroke="#6B1D32" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M76 40 Q68 36 63 41" fill="none" stroke="#6B1D32" stroke-width="2.2" stroke-linecap="round" />
+              <!-- Teary eyes -->
+              <circle cx="42" cy="49" r="5" fill="#4A1222" />
+              <circle cx="40.5" cy="47.5" r="1.8" fill="#FFFFFF" />
+              <circle cx="43.5" cy="51.2" r="1.2" fill="#9CE5FF" />
+              <circle cx="68" cy="49" r="5" fill="#4A1222" />
+              <circle cx="66.5" cy="47.5" r="1.8" fill="#FFFFFF" />
+              <circle cx="69.5" cy="51.2" r="1.2" fill="#9CE5FF" />
+              <!-- Animated Tear -->
+              <path class="sad-tear" d="M38 56 C35 61 36 66 38 66 C40 66 41 61 38 56 Z" fill="#8CDFFF" />
+              <!-- Wobbling frown -->
+              <path d="M47 64 Q55 57 63 64" fill="none" stroke="#4A1222" stroke-width="2.8" stroke-linecap="round" />
+            </g>
+          </svg>
+        </div>
+
+        <h2 class="passcode-title" id="passcodeHeading">Secret Entry</h2>
+        <p class="passcode-sub" id="passcodeSub">Enter the 4-digit birthday code to unlock your surprise</p>
+
+        <div class="pin-dots" id="pinDots" role="group" aria-label="Entered passcode digits">
+          <span class="pin-dot" data-index="0"></span>
+          <span class="pin-dot" data-index="1"></span>
+          <span class="pin-dot" data-index="2"></span>
+          <span class="pin-dot" data-index="3"></span>
+        </div>
+
+        <p class="passcode-feedback" id="passcodeFeedback" role="alert" aria-live="polite"></p>
+
+        <div class="dialpad" id="dialpad" role="group" aria-label="Passcode dialpad">
+          <button type="button" class="dial-key" data-digit="1">1</button>
+          <button type="button" class="dial-key" data-digit="2">2<span class="dial-sub">ABC</span></button>
+          <button type="button" class="dial-key" data-digit="3">3<span class="dial-sub">DEF</span></button>
+          <button type="button" class="dial-key" data-digit="4">4<span class="dial-sub">GHI</span></button>
+          <button type="button" class="dial-key" data-digit="5">5<span class="dial-sub">JKL</span></button>
+          <button type="button" class="dial-key" data-digit="6">6<span class="dial-sub">MNO</span></button>
+          <button type="button" class="dial-key" data-digit="7">7<span class="dial-sub">PQRS</span></button>
+          <button type="button" class="dial-key" data-digit="8">8<span class="dial-sub">TUV</span></button>
+          <button type="button" class="dial-key" data-digit="9">9<span class="dial-sub">WXYZ</span></button>
+          <button type="button" class="dial-key is-action" data-action="clear" aria-label="Clear passcode">C</button>
+          <button type="button" class="dial-key" data-digit="0">0<span class="dial-sub">+</span></button>
+          <button type="button" class="dial-key is-action" data-action="delete" aria-label="Delete last digit">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z" />
+              <line x1="18" y1="9" x2="12" y2="15" />
+              <line x1="12" y1="9" x2="18" y2="15" />
+            </svg>
+          </button>
+        </div>
+
+        <p class="passcode-hint" id="passcodeHint">Hint: A special date (MMDD)</p>
+      </div>
+    </section>
+
+    <!-- ==================== 3. REVEAL VIEW ==================== -->
+    <section class="view view-reveal" id="view-reveal" aria-live="polite">
+      <div class="reveal-overlay-text" id="revealText">
+        <h2 class="reveal-title" id="revealBannerTitle">Happy Birthday!</h2>
+        <p class="reveal-sub" id="revealBannerSub">Make a wish under the stars</p>
+      </div>
+    </section>
+
+    <!-- ==================== 4. MAIN MENU VIEW ==================== -->
+    <section class="view view-menu" id="view-menu" aria-labelledby="menuHeading">
+      <div class="menu-shell">
+        <div class="subpage-header">
+          <span class="pill-badge" id="menuBadge">Unlocked</span>
+          <h2 class="subpage-title" id="menuHeading" style="margin-top: 8px;">Your Birthday Corner</h2>
+          <p class="subpage-subtitle" id="menuSub">Pick a keepsake below to open it</p>
+        </div>
+
+        <div class="menu-grid">
+          <!-- Envelope -->
+          <button
+            type="button"
+            class="menu-item-btn"
+            data-route="message"
+            style="--stagger: 0.1s;"
+            aria-label="A Special Message for You"
+          >
+            <span class="menu-icon-wrap" style="--float-dur: 4.2s; --float-delay: 0s;" aria-hidden="true">
+              <svg viewBox="0 0 72 72">
+                <defs>
+                  <linearGradient id="envG" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#FFF5EA" />
+                    <stop offset="100%" stop-color="#ECCDB4" />
+                  </linearGradient>
+                </defs>
+                <rect x="8" y="18" width="56" height="38" rx="8" fill="url(#envG)" stroke="#D9A441" stroke-width="2" />
+                <path d="M9 21 L36 41 L63 21" fill="none" stroke="#D9A441" stroke-width="2" stroke-linejoin="round" />
+                <path d="M10 54 L28 38 M62 54 L44 38" stroke="#D9B79B" stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="36" cy="39" r="9.5" fill="#B8254B" stroke="#FFE8A3" stroke-width="1.6" />
+                <path d="M36 44s-5.2-3.4-5.2-6.1a2.7 2.7 0 0 1 5.2-.9 2.7 2.7 0 0 1 5.2.9c0 2.7-5.2 6.1-5.2 6.1z" fill="#FFD6E5" />
+                <circle cx="57" cy="14" r="2.2" fill="#FFE8A3" />
+              </svg>
+            </span>
+            <span class="menu-item-copy">
+              <span class="menu-item-title" id="menuMessageTitle">A Special Message for You</span>
+              <span class="menu-item-caption" id="menuMessageCaption">Open the sealed letter</span>
+            </span>
+          </button>
+
+          <!-- Cake -->
+          <button
+            type="button"
+            class="menu-item-btn"
+            data-route="wishes"
+            style="--stagger: 0.28s;"
+            aria-label="Birthday Wishes"
+          >
+            <span class="menu-icon-wrap" style="--float-dur: 4.8s; --float-delay: -1.1s;" aria-hidden="true">
+              <svg viewBox="0 0 72 72">
+                <ellipse cx="36" cy="59" rx="26" ry="5" fill="#FFE8A3" />
+                <rect x="15" y="37" width="42" height="21" rx="6" fill="#EE87A6" />
+                <path d="M15 43 Q22 50 28 43 Q36 51 44 43 Q50 50 57 43 L57 36 Q57 33 52 33 L20 33 Q15 33 15 36 Z" fill="#FFF7EE" />
+                <rect x="24" y="21" width="6" height="13" rx="2.5" fill="#FFF5EA" />
+                <rect x="33" y="18" width="6" height="16" rx="2.5" fill="#FFE8A3" />
+                <rect x="42" y="21" width="6" height="13" rx="2.5" fill="#FFF5EA" />
+                <path d="M27 19 C24 16 25 12 27 10 C29 12 30 16 27 19 Z" fill="#FFD166" />
+                <path d="M36 16 C33 13 34 8 36 5 C38 8 39 13 36 16 Z" fill="#FF9E4F" />
+                <path d="M45 19 C42 16 43 12 45 10 C47 12 48 16 45 19 Z" fill="#FFD166" />
+                <circle cx="24" cy="51" r="2" fill="#FFE8A3" />
+                <circle cx="36" cy="52" r="2" fill="#FFE8A3" />
+                <circle cx="48" cy="51" r="2" fill="#FFE8A3" />
+              </svg>
+            </span>
+            <span class="menu-item-copy">
+              <span class="menu-item-title" id="menuWishesTitle">Birthday Wishes</span>
+              <span class="menu-item-caption" id="menuWishesCaption">Warm notes &amp; sweet hopes</span>
+            </span>
+          </button>
+
+          <!-- Gift Box -->
+          <button
+            type="button"
+            class="menu-item-btn"
+            data-route="gift"
+            style="--stagger: 0.46s;"
+            aria-label="A Secret Gift for You"
+          >
+            <span class="menu-icon-wrap" style="--float-dur: 4.5s; --float-delay: -2.2s;" aria-hidden="true">
+              <svg viewBox="0 0 72 72">
+                <rect x="14" y="30" width="44" height="29" rx="6" fill="#C93A63" stroke="#FFE8A3" stroke-width="1.6" />
+                <rect x="10" y="22" width="52" height="11" rx="4" fill="#E86188" stroke="#FFE8A3" stroke-width="1.6" />
+                <rect x="32" y="22" width="8" height="37" fill="#FFE8A3" />
+                <path d="M36 22 C28 10 16 14 21 22 C24 25 32 23 36 22 Z" fill="#FFD972" stroke="#D9A441" stroke-width="1.2" />
+                <path d="M36 22 C44 10 56 14 51 22 C48 25 40 23 36 22 Z" fill="#FFD972" stroke="#D9A441" stroke-width="1.2" />
+                <circle cx="36" cy="22" r="4" fill="#FFF2B2" />
+                <circle cx="56" cy="14" r="2.2" fill="#FFE8A3" />
+                <circle cx="15" cy="16" r="1.8" fill="#FFC2D4" />
+              </svg>
+            </span>
+            <span class="menu-item-copy">
+              <span class="menu-item-title" id="menuGiftTitle">A Secret Gift for You</span>
+              <span class="menu-item-caption" id="menuGiftCaption">Tap the box to unwrap</span>
+            </span>
+          </button>
+        </div>
+
+        <button type="button" class="replay-show-btn" id="replayFireworksBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+          </svg>
+          Replay Fireworks
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 5. MESSAGE VIEW ==================== -->
+    <section class="view view-message" id="view-message" aria-labelledby="messagePageTitle">
+      <div class="subpage-shell">
+        <div class="subpage-topbar">
+          <button type="button" class="back-btn" data-back="menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5" />
+              <path d="m12 19-7-7 7-7" />
+            </svg>
+            Back
+          </button>
+        </div>
+
+        <div class="subpage-header">
+          <h2 class="subpage-title" id="messagePageTitle">A Special Message for You</h2>
+        </div>
+
+        <div class="message-stage">
+          <div
+            class="envelope-scene"
+            id="envelopeScene"
+            role="button"
+            tabindex="0"
+            aria-label="Open birthday envelope"
+          >
+            <div class="envelope-body">
+              <div class="envelope-peek-letter">For You ✨</div>
+              <div class="envelope-pocket"></div>
+              <div class="envelope-bottom-fold"></div>
+              <div class="envelope-flap"></div>
+              <div class="wax-seal" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+              </div>
+            </div>
+          </div>
+          <p class="envelope-hint" id="envelopeHint">Tap the wax seal to open</p>
+
+          <article class="letter-paper" id="letterPaper" aria-live="polite">
+            <div class="letter-date" id="letterDate"></div>
+            <h3 class="letter-greeting" id="letterGreeting"></h3>
+            <div class="letter-body" id="letterBody"></div>
+            <div class="letter-footer" id="letterFooter">
+              <p class="letter-closing" id="letterClosing"></p>
+              <p class="letter-signature" id="letterSignature"></p>
+            </div>
+          </article>
+
+          <div class="letter-actions">
+            <button type="button" class="skip-type-btn" id="skipTypeBtn" hidden>Show full letter</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. WISHES VIEW ==================== -->
+    <section class="view view-wishes" id="view-wishes" aria-labelledby="wishesPageTitle">
+      <div class="wishes-balloons" id="wishesBalloons" aria-hidden="true"></div>
+      <div class="subpage-shell" style="position: relative; z-index: 2;">
+        <div class="subpage-topbar">
+          <button type="button" class="back-btn" data-back="menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5" />
+              <path d="m12 19-7-7 7-7" />
+            </svg>
+            Back
+          </button>
+        </div>
+
+        <div class="subpage-header">
+          <h2 class="subpage-title" id="wishesPageTitle">Birthday Wishes</h2>
+          <p class="subpage-subtitle" id="wishesPageSubtitle">Little wishes floating your way today and always</p>
+        </div>
+
+        <div class="wishes-grid" id="wishesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. GIFT VIEW ==================== -->
+    <section class="view view-gift" id="view-gift" aria-labelledby="giftPageTitle">
+      <div class="subpage-shell">
+        <div class="subpage-topbar">
+          <button type="button" class="back-btn" data-back="menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5" />
+              <path d="m12 19-7-7 7-7" />
+            </svg>
+            Back
+          </button>
+        </div>
+
+        <div class="subpage-header">
+          <h2 class="subpage-title" id="giftPageTitle">A Secret Gift for You</h2>
+          <p class="subpage-subtitle" id="giftPageSubtitle">Give the ribbon a tap to reveal what's inside!</p>
+        </div>
+
+        <div class="gift-stage">
+          <button
+            type="button"
+            class="gift-box-btn is-shaking"
+            id="giftBoxBtn"
+            aria-label="Open your secret birthday gift"
+          >
+            <svg class="gift-box-svg" viewBox="0 0 240 230" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="boxBase" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#D94B76" />
+                  <stop offset="100%" stop-color="#7F1735" />
+                </linearGradient>
+                <linearGradient id="boxLid" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FF9EBB" />
+                  <stop offset="100%" stop-color="#C93A63" />
+                </linearGradient>
+                <linearGradient id="ribbonGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFF2B2" />
+                  <stop offset="100%" stop-color="#D9A441" />
+                </linearGradient>
+                <radialGradient id="insideLight" cx="50%" cy="100%" r="70%">
+                  <stop offset="0%" stop-color="#FFE8A3" stop-opacity="0.95" />
+                  <stop offset="55%" stop-color="#FF9EBB" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#FF9EBB" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- Shadow -->
+              <ellipse cx="120" cy="206" rx="82" ry="12" fill="#180207" opacity="0.52" />
+
+              <!-- Magical glow erupting when opened -->
+              <ellipse class="gift-inner-glow" cx="120" cy="104" rx="86" ry="70" fill="url(#insideLight)" />
+
+              <!-- Gift Base -->
+              <rect x="44" y="102" width="152" height="102" rx="14" fill="url(#boxBase)" stroke="#FFE8A3" stroke-opacity="0.65" stroke-width="2" />
+              <rect x="106" y="102" width="28" height="102" fill="url(#ribbonGold)" />
+              <!-- Subtle shine -->
+              <rect x="54" y="114" width="14" height="76" rx="7" fill="#FFFFFF" opacity="0.12" />
+
+              <!-- Gift Lid (pops off on open!) -->
+              <g class="gift-lid">
+                <rect x="30" y="72" width="180" height="36" rx="10" fill="url(#boxLid)" stroke="#FFE8A3" stroke-width="2" />
+                <rect x="106" y="72" width="28" height="36" fill="url(#ribbonGold)" />
+                <!-- Big cute bow -->
+                <path d="M120 72 C92 34 58 46 72 68 C82 80 108 74 120 72 Z" fill="url(#ribbonGold)" stroke="#A77320" stroke-width="1.5" />
+                <path d="M120 72 C148 34 182 46 168 68 C158 80 132 74 120 72 Z" fill="url(#ribbonGold)" stroke="#A77320" stroke-width="1.5" />
+                <circle cx="120" cy="69" r="12" fill="#FFF2B2" stroke="#C9922F" stroke-width="1.6" />
+              </g>
+
+              <!-- Floating sparkles -->
+              <path d="M24 58 l3 7 7 3 -7 3 -3 7 -3-7 -7-3 7-3z" fill="#FFE8A3" opacity="0.9" />
+              <path d="M214 52 l2.5 5.5 5.5 2.5 -5.5 2.5 -2.5 5.5 -2.5-5.5 -5.5-2.5 5.5-2.5z" fill="#FFC2D4" opacity="0.9" />
+            </svg>
+            <span class="gift-tap-pill" id="giftTapHint">Tap to unwrap</span>
+          </button>
+
+          <div class="gift-reveal-card" id="giftRevealCard" aria-live="polite">
+            <h3 class="gift-reveal-heading" id="giftRevealHeading">Surprise!</h3>
+            <div class="gift-media-frame" id="giftMediaFrame"></div>
+            <div class="gift-voucher-box" id="giftVoucherBox" hidden>
+              <span style="font-size: 0.78rem; color: var(--rose-soft);" id="giftVoucherLabel"></span>
+              <span class="gift-voucher-code" id="giftVoucherCode"></span>
+            </div>
+            <p class="gift-note" id="giftNote"></p>
+            <a class="primary-btn" id="giftLinkBtn" target="_blank" rel="noopener noreferrer" hidden>Open Your Gift</a>
+            <button type="button" class="rewrap-btn" id="rewrapGiftBtn">Wrap it again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="content.js"></script>
+  <script src="fireworks.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
