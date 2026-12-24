@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#6E1329"/>
+      <stop offset="100%" stop-color="#3B0A14"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE8A3"/>
+      <stop offset="100%" stop-color="#D9A441"/>
+    </linearGradient>
+    <linearGradient id="pink" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFC2D4"/>
+      <stop offset="100%" stop-color="#E87595"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="none" stroke="url(#gold)" stroke-opacity="0.65" stroke-width="1.5"/>
+  <path d="M32 50s-14-8.8-18.2-17.2C10.5 26 14.3 18 22 18c4.4 0 7.7 2.4 10 5.6 2.3-3.2 5.6-5.6 10-5.6 7.7 0 11.5 8 8.2 14.8C46 41.2 32 50 32 50z" fill="url(#pink)"/>
+  <path d="M22.5 24.5c2.2-1.8 4.4-1.4 5.5-.3" fill="none" stroke="#FFF5EA" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+  <circle cx="48" cy="14" r="2.2" fill="#FFE8A3"/>
+  <circle cx="15" cy="15" r="1.5" fill="#FFE8A3" opacity="0.8"/>
+  <path d="M32 10l1.2 2.8L36 14l-2.8 1.2L32 18l-1.2-2.8L28 14l2.8-1.2z" fill="#FFE8A3"/>
+</svg>
