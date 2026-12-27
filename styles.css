@@ -515,10 +515,46 @@ body.route-reveal .app-stage {
 }
 
 .welcome-cake-wrap {
-  width: min(215px, 56vw);
-  margin: 2px auto 0;
+  width: min(245px, 64vw);
+  margin: -4px auto -6px;
   position: relative;
-  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.42));
+  filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.44));
+}
+
+.welcome-cake-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  position: relative;
+  z-index: 1;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.cake-candle-halo {
+  position: absolute;
+  left: 48.2%;
+  top: 25.5%;
+  width: 44%;
+  height: 44%;
+  margin-left: -22%;
+  margin-top: -22%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 226, 138, 0.58) 0%, rgba(255, 160, 74, 0.22) 38%, rgba(255, 160, 74, 0) 70%);
+  pointer-events: none;
+  z-index: 2;
+  mix-blend-mode: screen;
+  animation: haloPulse 1.5s ease-in-out infinite alternate;
+}
+
+.cake-sparkle-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+  overflow: visible;
 }
 
 .welcome-cake-svg {
@@ -1630,7 +1666,8 @@ body.route-reveal .app-stage {
   }
 
   .welcome-cake-wrap {
-    width: min(176px, 52vw);
+    width: min(204px, 58vw);
+    margin: -4px auto -4px;
   }
 
   .passcode-card {
@@ -1730,6 +1767,7 @@ body.route-reveal .app-stage {
   .gift-tap-pill,
   .candle-flame,
   .candle-glow,
+  .cake-candle-halo,
   .cake-sparkle {
     animation: none !important;
   }
