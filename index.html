@@ -76,109 +76,23 @@
       <div class="welcome-card">
         <span class="pill-badge" id="welcomeBadge">A Little Celebration</span>
         <h1 class="welcome-title" id="welcomeHeading">Happy Birthday</h1>
-        <p class="welcome-recipient" id="welcomeRecipient">My most beautiful soul</p>
+        <p class="welcome-recipient" id="welcomeRecipient">My Dearest</p>
 
-        <!-- Custom SVG Birthday Cake with Flickering Candles -->
-        <div class="welcome-cake-wrap" aria-hidden="true">
-          <svg class="welcome-cake-svg" viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="plateGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#CFA03B" />
-                <stop offset="50%" stop-color="#FFE8A3" />
-                <stop offset="100%" stop-color="#CFA03B" />
-              </linearGradient>
-              <linearGradient id="tierBot" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#F7B2C4" />
-                <stop offset="100%" stop-color="#D46589" />
-              </linearGradient>
-              <linearGradient id="tierTop" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#FFE5EE" />
-                <stop offset="100%" stop-color="#F49AB4" />
-              </linearGradient>
-              <linearGradient id="icingGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#FFFDF9" />
-                <stop offset="100%" stop-color="#F6DFCE" />
-              </linearGradient>
-              <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#FFE8A3" stop-opacity="0.9" />
-                <stop offset="55%" stop-color="#FFAE52" stop-opacity="0.32" />
-                <stop offset="100%" stop-color="#FFAE52" stop-opacity="0" />
-              </radialGradient>
-              <linearGradient id="flameCore" x1="0%" y1="100%" x2="0%" y2="0%">
-                <stop offset="0%" stop-color="#FF7A38" />
-                <stop offset="55%" stop-color="#FFD966" />
-                <stop offset="100%" stop-color="#FFFBE8" />
-              </linearGradient>
-            </defs>
-
-            <!-- Soft ground glow under plate -->
-            <ellipse cx="130" cy="196" rx="96" ry="13" fill="#1C0309" opacity="0.48" />
-            <!-- Gold Cake Plate -->
-            <ellipse cx="130" cy="189" rx="98" ry="14" fill="url(#plateGrad)" />
-            <ellipse cx="130" cy="185" rx="92" ry="10" fill="#FFF2D6" opacity="0.65" />
-
-            <!-- Bottom Tier -->
-            <rect x="46" y="128" width="168" height="58" rx="18" fill="url(#tierBot)" />
-            <path d="M46 142 Q64 160 80 143 Q98 162 114 142 Q130 163 146 142 Q164 162 182 143 Q198 158 214 141 L214 128 Q214 118 198 118 L62 118 Q46 118 46 128 Z" fill="url(#icingGrad)" />
-            <!-- Decorative gold pearls -->
-            <g fill="#FFE8A3">
-              <circle cx="66" cy="176" r="4" /><circle cx="84" cy="179" r="4" />
-              <circle cx="102" cy="181" r="4" /><circle cx="120" cy="182" r="4" />
-              <circle cx="140" cy="182" r="4" /><circle cx="158" cy="181" r="4" />
-              <circle cx="176" cy="179" r="4" /><circle cx="194" cy="176" r="4" />
-            </g>
-
-            <!-- Cute ribbon band on bottom tier -->
-            <rect x="46" y="159" width="168" height="7" fill="#FFE8A3" opacity="0.55" />
-
-            <!-- Top Tier -->
-            <rect x="74" y="84" width="112" height="44" rx="15" fill="url(#tierTop)" />
-            <path d="M74 96 Q88 112 102 96 Q116 114 130 96 Q144 114 158 96 Q172 111 186 95 L186 84 Q186 76 172 76 L88 76 Q74 76 74 84 Z" fill="url(#icingGrad)" />
-
-            <!-- Little frosting dots & berries -->
-            <circle cx="92" cy="79" r="5" fill="#E84A70" />
-            <circle cx="168" cy="79" r="5" fill="#E84A70" />
-            <circle cx="90" cy="77" r="1.5" fill="#FFD1DC" />
-            <circle cx="166" cy="77" r="1.5" fill="#FFD1DC" />
-            <!-- Cute shy blush face on cake! -->
-            <circle cx="114" cy="112" r="3" fill="#63152A" />
-            <circle cx="146" cy="112" r="3" fill="#63152A" />
-            <circle cx="113" cy="111" r="1" fill="#FFF" />
-            <circle cx="145" cy="111" r="1" fill="#FFF" />
-            <ellipse cx="105" cy="116" rx="4.5" ry="2.6" fill="#FF85A5" opacity="0.7" />
-            <ellipse cx="155" cy="116" rx="4.5" ry="2.6" fill="#FF85A5" opacity="0.7" />
-            <path d="M124 115 Q130 121 136 115" fill="none" stroke="#63152A" stroke-width="2.2" stroke-linecap="round" />
-
-            <!-- Candles -->
-            <!-- Left Candle -->
-            <g>
-              <circle class="candle-glow" cx="104" cy="34" r="18" fill="url(#flameGlow)" />
-              <rect x="99" y="47" width="10" height="31" rx="4" fill="#FFF5EA" />
-              <path d="M99 55 L109 51 M99 64 L109 60 M99 73 L109 69" stroke="#F49AB4" stroke-width="3" />
-              <line x1="104" y1="47" x2="104" y2="41" stroke="#4A1A26" stroke-width="1.8" />
-              <path class="candle-flame delay-1" d="M104 42 C97 38 99 28 104 22 C109 28 111 38 104 42 Z" fill="url(#flameCore)" />
-            </g>
-            <!-- Center Candle (taller) -->
-            <g>
-              <circle class="candle-glow" cx="130" cy="24" r="22" fill="url(#flameGlow)" />
-              <rect x="124.5" y="39" width="11" height="39" rx="4.5" fill="#FFE8A3" />
-              <path d="M124.5 48 L135.5 44 M124.5 58 L135.5 54 M124.5 68 L135.5 64" stroke="#E87595" stroke-width="3" />
-              <line x1="130" y1="39" x2="130" y2="33" stroke="#4A1A26" stroke-width="1.8" />
-              <path class="candle-flame" d="M130 34 C122 29 124 18 130 11 C136 18 138 29 130 34 Z" fill="url(#flameCore)" />
-            </g>
-            <!-- Right Candle -->
-            <g>
-              <circle class="candle-glow" cx="156" cy="34" r="18" fill="url(#flameGlow)" />
-              <rect x="151" y="47" width="10" height="31" rx="4" fill="#FFF5EA" />
-              <path d="M151 55 L161 51 M151 64 L161 60 M151 73 L161 69" stroke="#F49AB4" stroke-width="3" />
-              <line x1="156" y1="47" x2="156" y2="41" stroke="#4A1A26" stroke-width="1.8" />
-              <path class="candle-flame delay-2" d="M156 42 C149 38 151 28 156 22 C161 28 163 38 156 42 Z" fill="url(#flameCore)" />
-            </g>
-
-            <!-- Sparkles around cake -->
-            <path class="cake-sparkle" d="M40 94 l3 7 7 3 -7 3 -3 7 -3-7 -7-3 7-3z" fill="#FFE8A3" />
-            <path class="cake-sparkle d1" d="M222 86 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5-6 -6-2.5 6-2.5z" fill="#FFC2D4" />
-            <path class="cake-sparkle d2" d="M62 46 l2 4.5 4.5 2 -4.5 2 -2 4.5 -2-4.5 -4.5-2 4.5-2z" fill="#FFE8A3" />
+        <!-- Custom Bunny & Cherry Birthday Cake -->
+        <div class="welcome-cake-wrap welcome-cake-photo-wrap">
+          <span class="cake-candle-halo" aria-hidden="true"></span>
+          <img
+            src="assets/birthday-cake.png"
+            alt="Blush pink ruffled birthday cake with cherries, a cute crowned bunny, and a lit candle"
+            class="welcome-cake-img"
+            width="768"
+            height="768"
+            decoding="async"
+          />
+          <svg class="cake-sparkle-overlay" viewBox="0 0 260 260" aria-hidden="true">
+            <path class="cake-sparkle" d="M28 96 l3 7 7 3 -7 3 -3 7 -3-7 -7-3 7-3z" fill="#FFE8A3" />
+            <path class="cake-sparkle d1" d="M232 76 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5-6 -6-2.5 6-2.5z" fill="#FFC2D4" />
+            <path class="cake-sparkle d2" d="M62 42 l2 4.5 4.5 2 -4.5 2 -2 4.5 -2-4.5 -4.5-2 4.5-2z" fill="#FFE8A3" />
           </svg>
         </div>
 
