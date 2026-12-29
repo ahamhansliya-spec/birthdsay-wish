@@ -168,5 +168,19 @@ window.NEUROCEN_CONTENT = {
     volume: 0.45,
     // Soft firework pops & sparkle chimes
     soundEffects: true,
+    // Cute animated caption strip across the very top of the website
+    captionsEnabled: true,
+    // Loop starter captions smoothly if timestamps don't cover the full song length
+    // Set to false once you add full [seconds, "line"] timestamps for the whole track
+    captionLoop: true,
+    // Format: [timeInSeconds, "Your caption line"]
+    // Add your own personal lines or time-synced captions right here!
+    captions: [
+      [0, "Now playing: Perfect — Ed Sheeran"],
+      [6, "Make a wish under the glowing stars ✨"],
+      [12, "Celebrating you and every sweet memory 💕"],
+      [18, "Soft laughter, warm lights, and magic ahead 🎂"],
+      [24, "Open the letter, wishes, and secret gift 🎁"],
+    ],
   },
 };
