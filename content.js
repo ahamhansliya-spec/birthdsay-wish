@@ -12,7 +12,7 @@ window.NEUROCEN_CONTENT = {
   brand: "Neurocen",
 
   // Replace with the birthday person's name or nickname
-  recipientName: "My most beautiful soul",
+  recipientName: "My Dearest",
 
   // --- 1. WELCOME SCREEN -----------------------------------------------------
   welcome: {
@@ -163,9 +163,9 @@ window.NEUROCEN_CONTENT = {
     enabled: true,
     // Optional custom music file in /assets, e.g. "assets/birthday-song.mp3"
     // Leave "" to play the built-in gentle music-box melody
-    file: "",
+    file: "assets/ed-sheeran-perfect.mp3",
     // Volume from 0.0 to 1.0
-    volume: 0.28,
+    volume: 0.45,
     // Soft firework pops & sparkle chimes
     soundEffects: true,
   },
