@@ -328,6 +328,21 @@
       this.playBurst(true, true);
       this.playSparkleChime();
     }
+
+    getCurrentTime() {
+      if (this.customAudio && !this.customAudioFailed && Number.isFinite(this.customAudio.currentTime)) {
+        return this.customAudio.currentTime;
+      }
+      return 0;
+    }
+
+    isMusicPlaying() {
+      if (this.muted || !this.unlocked) return false;
+      if (this.customAudio && !this.customAudioFailed) {
+        return !this.customAudio.paused;
+      }
+      return !!this.isPlayingMusic;
+    }
   }
 
   /** Pooled Particle & Rocket Fireworks Canvas Engine */
