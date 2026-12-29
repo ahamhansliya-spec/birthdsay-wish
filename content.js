@@ -177,9 +177,9 @@ window.NEUROCEN_CONTENT = {
     // Add your own personal lines or time-synced captions right here!
     captions: [
       [0, "Now playing: Perfect — Ed Sheeran"],
-      [6, "Make a wish under the glowing stars ✨"],
+      [6, "i found my love forever  ✨"],
       [12, "Celebrating you and every sweet memory 💕"],
-      [18, "Soft laughter, warm lights, and magic ahead 🎂"],
+      [18, "i found the most beautiful and sweet girl 🎂"],
       [24, "Open the letter, wishes, and secret gift 🎁"],
     ],
   },
