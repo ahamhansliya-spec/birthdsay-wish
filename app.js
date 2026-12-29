@@ -39,6 +39,8 @@
     soundIconOn: document.getElementById("soundIconOn"),
     soundIconOff: document.getElementById("soundIconOff"),
     soundLabel: document.getElementById("soundLabel"),
+    songCaptionBar: document.getElementById("songCaptionBar"),
+    songCaptionText: document.getElementById("songCaptionText"),
 
     views: {
       welcome: document.getElementById("view-welcome"),
@@ -451,6 +453,9 @@
     dom.soundIconOn.hidden = isMuted;
     dom.soundIconOff.hidden = !isMuted;
     dom.soundLabel.textContent = isMuted ? "Muted" : "Sound";
+    if (dom.songCaptionBar) {
+      dom.songCaptionBar.classList.toggle("is-muted", isMuted);
+    }
   }
 
   // --- Router (Hash-based SPA) ----------------------------------------------
@@ -500,8 +505,10 @@
       dom.views[key].classList.toggle("is-active", key === route);
     });
 
-    // Update body route class for z-index & blackout rules
+    // Update body route class for z-index & blackout rules (preserve has-captions)
+    const hasCaptions = dom.body.classList.contains("has-captions");
     dom.body.className = `route-${route}`;
+    if (hasCaptions) dom.body.classList.add("has-captions");
     if (route === "reveal") {
       dom.body.classList.add("is-blackout");
       startRevealShow();
@@ -925,6 +932,86 @@
     );
   }
 
+  // --- Animated Top Song Captions -------------------------------------------
+  let captionEntries = [];
+  let captionTimer = null;
+  let lastCaptionIndex = -1;
+  let idleCaptionElapsed = 0;
+
+  function setCaptionText(text) {
+    if (!dom.songCaptionText || dom.songCaptionText.textContent === text) return;
+    dom.songCaptionText.classList.remove("is-swapping");
+    void dom.songCaptionText.offsetWidth;
+    dom.songCaptionText.textContent = text;
+    dom.songCaptionText.classList.add("is-swapping");
+  }
+
+  function updateSongCaptions() {
+    if (!dom.songCaptionBar || captionEntries.length === 0 || document.hidden) return;
+    const playing = audio.isMusicPlaying();
+    dom.songCaptionBar.classList.toggle("is-playing", playing);
+
+    const musicCfg = CONTENT.music || {};
+    const loopFallback = musicCfg.captionLoop !== false;
+    const lastTs = captionEntries[captionEntries.length - 1][0];
+    const songTime = audio.getCurrentTime();
+
+    let nextIndex = 0;
+    if (playing && songTime > 0 && (!loopFallback || songTime <= lastTs + 6)) {
+      for (let i = 0; i < captionEntries.length; i++) {
+        if (songTime >= captionEntries[i][0]) nextIndex = i;
+        else break;
+      }
+    } else if (loopFallback) {
+      // Smoothly cycle through starter captions (~6s each) before playback or after last cue
+      nextIndex = Math.floor(idleCaptionElapsed / 6) % captionEntries.length;
+    } else {
+      nextIndex = captionEntries.length - 1;
+    }
+
+    if (nextIndex !== lastCaptionIndex) {
+      lastCaptionIndex = nextIndex;
+      setCaptionText(captionEntries[nextIndex][1]);
+    }
+  }
+
+  function initSongCaptions() {
+    if (!dom.songCaptionBar || !dom.songCaptionText) return;
+    const musicCfg = CONTENT.music || {};
+    const raw = Array.isArray(musicCfg.captions) ? musicCfg.captions : [];
+    const enabled = musicCfg.captionsEnabled !== false && raw.length > 0;
+
+    if (!enabled) {
+      dom.songCaptionBar.hidden = true;
+      dom.body.classList.remove("has-captions");
+      return;
+    }
+
+    captionEntries = raw
+      .filter((entry) => Array.isArray(entry) && entry.length >= 2 && typeof entry[1] === "string")
+      .map((entry) => [Number(entry[0]) || 0, entry[1]])
+      .sort((a, b) => a[0] - b[0]);
+
+    if (captionEntries.length === 0) {
+      dom.songCaptionBar.hidden = true;
+      dom.body.classList.remove("has-captions");
+      return;
+    }
+
+    dom.songCaptionBar.hidden = false;
+    dom.body.classList.add("has-captions");
+    lastCaptionIndex = 0;
+    dom.songCaptionText.textContent = captionEntries[0][1];
+
+    if (captionTimer) clearInterval(captionTimer);
+    captionTimer = setInterval(() => {
+      if (!document.hidden) {
+        idleCaptionElapsed += 0.5;
+        updateSongCaptions();
+      }
+    }, 500);
+  }
+
   // --- Init -----------------------------------------------------------------
   function init() {
     hydrateContent();
@@ -932,6 +1019,7 @@
     populateWelcomeDecorations();
     populateWishesBalloons();
     syncSoundUI(false);
+    initSongCaptions();
     bindEvents();
 
     const initialRoute = parseHashRoute();
