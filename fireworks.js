@@ -65,6 +65,8 @@
       this.unlocked = true;
       if (!this.isPlayingMusic && !this.muted) {
         this.startMusic();
+      } else if (this.customAudio && this.customAudio.paused && !this.muted && !this.customAudioFailed) {
+        this.customAudio.play().catch(() => {});
       }
     }
 
@@ -117,8 +119,7 @@
         });
         this.customAudio = audio;
         audio.play().catch(() => {
-          // If autoplay blocked or file missing, fall back quietly to synth
-          if (!this.muted && this.unlocked) this.startMelodyLoop();
+          // Will retry on the next user tap if playback was interrupted
         });
         return;
       }
